@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindora — Mindful Living</title>
+<style>
+:root{--ink:#24203f;--muted:#77738a;--purple:#33265f;--soft:#f7f3fb;--line:#ece8f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f0f7;color:var(--ink)}
+button{font:inherit;cursor:pointer}.app{max-width:1180px;margin:auto;background:#fbf9fc;min-height:100vh}
+header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 42px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;font-size:28px}nav{display:flex;gap:26px;font-size:14px;color:var(--muted)}nav a{color:inherit;text-decoration:none}nav a:hover,nav a.active{color:var(--ink);font-weight:700}
+.pill{border:0;background:var(--purple);color:#fff;padding:11px 20px;border-radius:24px}.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);padding:11px 20px;border-radius:24px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding:72px 58px 54px;align-items:center}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7658ae}h1{font-family:Georgia,serif;font-size:64px;line-height:.98;margin:14px 0 20px}
+.hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:520px}.actions{display:flex;gap:12px;margin-top:28px}
+.art{height:390px;border-radius:42px;background:linear-gradient(145deg,#eee7fa,#c7b7ea);position:relative;overflow:hidden}.moon{position:absolute;width:130px;height:130px;border-radius:50%;background:#fff;right:75px;top:52px;box-shadow:20px 10px 0 #c7b7ea}.wave{position:absolute;bottom:-70px;left:-10%;width:125%;height:210px;background:#9d8bd0;border-radius:50% 50% 0 0/40% 40% 0 0}.lotus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:92px}
+.section{padding:26px 58px 64px}.section h2{font-family:Georgia,serif;font-size:36px;margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 8px 28px #3b275d08}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.55}.icon{width:46px;height:46px;border-radius:14px;background:#eee8fa;display:grid;place-items:center;margin-bottom:18px;font-size:22px}
+.dashboard{margin:10px 58px 64px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:30px}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.streak{background:var(--purple);color:#fff;border-radius:22px;padding:24px;display:flex;justify-content:space-between;align-items:center}.streak strong{font-size:32px}.progress{height:7px;background:#eeeaf2;border-radius:8px;margin-top:14px;overflow:hidden}.progress span{display:block;height:100%;width:68%;background:#9b83d1}.sessions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:18px}.session{padding:20px;border-radius:20px;background:var(--soft)}
+.page{display:none;padding:58px}.page.show{display:block}.back{margin-bottom:24px}.detail{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;max-width:760px}.detail h2{font:42px Georgia,serif}.detail p{color:var(--muted);line-height:1.7}.form{max-width:440px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}.form input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin:7px 0 14px}.form button{width:100%}
+footer{text-align:center;padding:34px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:800px){header{padding:0 20px}nav{display:none}.hero{grid-template-columns:1fr;padding:48px 22px}.hero h1{font-size:48px}.art{height:300px}.section{padding:22px}.grid,.sessions{grid-template-columns:1fr}.dashboard{margin:10px 22px 40px}.page{padding:30px 22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">Mindora</div>
+<nav><a href="#home" data-nav="home">Home</a><a href="#explore" data-nav="explore">Explore</a><a href="#courses" data-nav="courses">Courses</a><a href="#about" data-nav="about">About</a></nav>
+<button class="pill" onclick="openPage('signup')">Get Started</button>
+</header>
+
+<div id="home" class="screen show">
+<section class="hero">
+<div><div class="eyebrow">Mindful living, redesigned</div><h1>Find clarity.<br>Live mindfully.</h1><p>A calm, beautifully designed space for meditation, focus, better sleep, and everyday balance.</p>
+<div class="actions"><button class="pill" onclick="go('courses')">Explore Courses</button><button class="secondary" onclick="go('dashboard')">View Dashboard</button></div></div>
+<div class="art"><div class="moon"></div><div class="lotus">✦</div><div class="wave"></div></div>
+</section>
+<section class="section" id="explore"><h2>Made for your moment</h2><div class="grid">
+<article class="card"><div class="icon">☾</div><h3>Sleep Deeply</h3><p>Wind down with guided sessions and calming nighttime routines.</p><button class="secondary" onclick="openCourse('Sleep Deeply')">View course →</button></article>
+<article class="card"><div class="icon">◉</div><h3>Focus & Flow</h3><p>Build concentration and create a distraction-free rhythm.</p><button class="secondary" onclick="openCourse('Focus & Flow')">View course →</button></article>
+<article class="card"><div class="icon">✦</div><h3>Stress Relief</h3><p>Simple practices to reset, breathe, and find a little more space.</p><button class="secondary" onclick="openCourse('Stress Relief')">View course →</button></article>
+</div></section>
+<section class="dashboard" id="dashboard"><div class="topline"><div><strong>Good morning 👋</strong><div style="color:#77738a;margin-top:5px">Ready for a mindful day?</div></div><button class="secondary" onclick="openPage('login')">Log in</button></div>
+<div class="streak"><div><small>Daily Streak</small><div><strong>7 Days</strong></div><div>Keep going!</div></div><div style="font-size:46px">◌</div></div><div class="progress"><span></span></div>
+<h3 style="margin:26px 0 0">Continue where you left off</h3><div class="sessions">
+<div class="session"><small>12 min</small><h3>Deep Sleep</h3><p>Gentle nighttime meditation.</p><button class="pill" onclick="openCourse('Sleep Deeply')">Continue</button></div>
+<div class="session"><small>15 min</small><h3>Focus Booster</h3><p>Sharpen attention and calm distractions.</p><button class="pill" onclick="openCourse('Focus & Flow')">Continue</button></div>
+<div class="session"><small>10 min</small><h3>Morning Energizer</h3><p>Start the day with intention.</p><button class="pill" onclick="openCourse('Morning Energizer')">Continue</button></div>
+</div></section>
+<section class="section" id="courses"><h2>Courses</h2><div class="grid">
+<div class="card"><h3>7 Days of Calm</h3><p>7 guided sessions for a simple daily meditation habit.</p><button class="pill" onclick="openCourse('7 Days of Calm')">Start course</button></div>
+<div class="card"><h3>Sleep Deeply</h3><p>12 sessions designed for a calmer nighttime routine.</p><button class="pill" onclick="openCourse('Sleep Deeply')">Start course</button></div>
+<div class="card"><h3>Focus & Flow</h3><p>10 sessions for concentration and productive flow.</p><button class="pill" onclick="openCourse('Focus & Flow')">Start course</button></div>
+</div></section>
+<section class="section" id="about"><h2>A quieter kind of technology.</h2><p style="color:#77738a;max-width:650px;line-height:1.7">Mindora brings guided mindfulness into one calm, focused experience. Your next practice is always just a tap away.</p></section>
+</div>
+
+<div id="coursePage" class="page"><button class="secondary back" onclick="go('home')">← Back</button><div class="detail"><div class="eyebrow">Mindora Course</div><h2 id="courseTitle">Sleep Deeply</h2><p id="courseText"></p><p><strong>Includes:</strong> guided sessions · sleep sounds · progress tracking · offline access</p><button class="pill" onclick="alert('Course started!')">Start Course →</button></div></div>
+
+<div id="login" class="page"><button class="secondary back" onclick="go('home')">← Back</button><div class="form"><h2>Welcome back</h2><p style="color:#77738a">Log in to continue your mindful journey.</p><input type="email" placeholder="Email"><input type="password" placeholder="Password"><button class="pill" onclick="alert('Demo login submitted')">Log In</button><p>New here? <a href="#" onclick="openPage('signup');return false">Create an account</a></p></div></div>
+
+<div id="signup" class="page"><button class="secondary back" onclick="go('home')">← Back</button><div class="form"><h2>Create your account</h2><p style="color:#77738a">Start building a calmer daily routine.</p><input placeholder="Full name"><input type="email" placeholder="Email"><input type="password" placeholder="Create password"><button class="pill" onclick="alert('Demo account created')">Create Account</button><p>Already have an account? <a href="#" onclick="openPage('login');return false">Log in</a></p></div></div>
+
+<footer>Mindora · Designed for calmer days.</footer>
+</div>
+
+<script>
+const descriptions={
+"Sleep Deeply":"A complete program to help you wind down, relax your mind, and enjoy a calm nighttime routine.",
+"Focus & Flow":"Guided practices that help you settle distractions, sharpen attention, and work with more clarity.",
+"Stress Relief":"Simple breathing and mindfulness practices designed to help you reset and create more mental space.",
+"7 Days of Calm":"A beginner-friendly seven-session journey to make mindfulness part of your everyday rhythm.",
+"Morning Energizer":"A short morning practice to help you start your day with intention and steady energy."
+};
+function hideAll(){document.querySelectorAll('.screen,.page').forEach(x=>x.classList.remove('show'))}
+function go(id){hideAll();const el=document.getElementById(id);if(el)el.classList.add('show');if(id==='home')setTimeout(()=>document.getElementById('home').scrollIntoView({behavior:'smooth'}),20);else window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id)}
+function openPage(id){go(id)}
+function openCourse(name){document.getElementById('courseTitle').textContent=name;document.getElementById('courseText').textContent=descriptions[name]||'A guided Mindora experience designed to support your everyday wellbeing.';go('coursePage')}
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.nav)}));
+window.addEventListener('popstate',()=>go(location.hash.replace('#','')||'home'));
+</script>
+</body>
+</html>
